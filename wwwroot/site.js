@@ -8,6 +8,7 @@ let puzzlePoolCache = null;
 let lobbyRefreshTimer = null;
 let pendingPasswordLobby = null;
 let selectedBrush = "cycle";
+let amIHost = false;
 
 const PAINT_STATE = { paint1: 1, paint2: 2, paint3: 3, paint4: 0 };
 
@@ -42,8 +43,8 @@ const rowCluesEl = document.getElementById("rowClues");
 const colCluesEl = document.getElementById("colClues");
 const statusEl = document.getElementById("status");
 const resetButton = document.getElementById("resetButton");
-const playAgainButton = document.getElementById("playAgainButton");
-const playAgainPanel = document.getElementById("playAgainPanel");
+const newNonogramButton = document.getElementById("newNonogramButton");
+const newNonogramPanel = document.getElementById("newNonogramPanel");
 const playersListEl = document.getElementById("playersList");
 const brushOptionButtons = document.querySelectorAll(".brushOption");
 
@@ -273,7 +274,7 @@ async function attemptJoin(targetLobbyId, password, errorEl) {
     cols = puzzleData.cols;
 
     buildBoard(puzzleData.rowClues, puzzleData.colClues);
-    hidePlayAgain();
+    hideNewNonogramPanel();
 
     lobbyTitle.textContent = data.lobbyName || "Nonogram";
     welcomeText.textContent = `Playing as ${username}`;
@@ -295,9 +296,10 @@ resetButton.addEventListener("click", () => {
     socket.send(JSON.stringify({ type: "reset" }));
   }
 });
-playAgainButton.addEventListener("click", async () => {
-  await ensurePlayAgainPanel();
-  playAgainPanel.classList.toggle("hidden");
+newNonogramButton.addEventListener("click", async () => {
+  if (!amIHost) return;
+  await ensureNewNonogramPanel();
+  newNonogramPanel.classList.toggle("hidden");
 });
 
 function leaveLobby() {
@@ -393,7 +395,7 @@ function connectSocket() {
       rows = msg.rows;
       cols = msg.cols;
       buildBoard(msg.rowClues, msg.colClues);
-      hidePlayAgain();
+      hideNewNonogramPanel();
       renderState(msg.cellStates, msg.solved);
     } else if (msg.type === "players") {
       renderPlayers(msg.players);
@@ -455,18 +457,24 @@ function paintCell(cell, state, solved) {
 function applySolvedUi(solved) {
   boardSolved = solved;
   statusEl.textContent = solved ? "Solved!" : "";
-  playAgainButton.classList.toggle("hidden", !solved);
-  if (!solved) hidePlayAgain();
 }
 
-function hidePlayAgain() {
-  playAgainPanel.classList.add("hidden");
-  playAgainButton.classList.add("hidden");
+function hideNewNonogramPanel() {
+  newNonogramPanel.classList.add("hidden");
+}
+
+function updateNewNonogramButton() {
+  newNonogramButton.disabled = !amIHost;
+  newNonogramButton.title = amIHost
+    ? "Pick a different puzzle for everyone in this lobby"
+    : "Only the host can start a new puzzle";
 }
 
 function renderPlayers(players) {
   playersListEl.innerHTML = "";
   const iAmHost = players.some(p => p.id === playerId && p.isHost);
+  amIHost = iAmHost;
+  updateNewNonogramButton();
 
   players.forEach(p => {
     const li = document.createElement("li");
@@ -521,34 +529,34 @@ function updatePlayerClicks(forUsername, clicks) {
   }
 }
 
-let playAgainWired = false;
+let newNonogramWired = false;
 
-async function ensurePlayAgainPanel() {
-  if (playAgainWired) return;
-  playAgainWired = true;
+async function ensureNewNonogramPanel() {
+  if (newNonogramWired) return;
+  newNonogramWired = true;
 
-  await renderPuzzlePicker(playAgainPanel);
+  await renderPuzzlePicker(newNonogramPanel);
 
-  const playAgainErrorEl = document.createElement("div");
-  playAgainErrorEl.className = "error";
+  const newNonogramErrorEl = document.createElement("div");
+  newNonogramErrorEl.className = "error";
 
   const startButton = document.createElement("button");
   startButton.className = "primary";
   startButton.style.marginTop = "12px";
   startButton.textContent = "Start This Puzzle";
   startButton.addEventListener("click", async () => {
-    const choice = getPuzzleChoice(playAgainPanel);
+    const choice = getPuzzleChoice(newNonogramPanel);
     if (!choice) return;
     startButton.disabled = true;
     try {
-      await startNewPuzzle(choice, playAgainErrorEl);
+      await startNewPuzzle(choice, newNonogramErrorEl);
     } finally {
       startButton.disabled = false;
     }
   });
 
-  playAgainPanel.appendChild(startButton);
-  playAgainPanel.appendChild(playAgainErrorEl);
+  newNonogramPanel.appendChild(startButton);
+  newNonogramPanel.appendChild(newNonogramErrorEl);
 }
 
 async function startNewPuzzle(choice, errorEl) {

@@ -61,10 +61,10 @@
 
       <div id="boardActions">
         <button id="resetButton" class="secondary">Reset</button>
-        <button id="playAgainButton" class="primary hidden">Play Again</button>
+        <button id="newNonogramButton" class="primary" disabled title="Only the host can start a new puzzle">New Nonogram</button>
       </div>
 
-      <div id="playAgainPanel" class="puzzlePicker hidden" data-prefix="playAgain"></div>
+      <div id="newNonogramPanel" class="puzzlePicker hidden" data-prefix="newNonogram"></div>
     </div>
 
     <div id="brushPanel" class="sidePanel">
@@ -92,11 +92,11 @@
         </button>
       </div>
     </div>
+  </div>
 
-    <div id="playersPanel" class="sidePanel">
-      <h3>Players</h3>
-      <ul id="playersList"></ul>
-    </div>
+  <div id="playersPanel" class="sidePanel">
+    <h3>Players</h3>
+    <ul id="playersList"></ul>
   </div>
 </div>
 

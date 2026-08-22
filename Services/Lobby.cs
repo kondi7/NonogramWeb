@@ -328,6 +328,8 @@ public class Lobby
             .FirstOrDefault();
     }
 
+    public bool IsHost(string playerId) => GetHostId() == playerId;
+
     private async Task KickPlayerAsync(string requesterId, string targetPlayerId)
     {
         if (targetPlayerId == requesterId) return;

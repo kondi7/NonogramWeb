@@ -83,6 +83,11 @@ app.MapPost("/api/lobbies/{lobbyId}/newpuzzle", async (string lobbyId, NewPuzzle
         return Results.Json(new { error = "Unknown player." }, statusCode: StatusCodes.Status401Unauthorized);
     }
 
+    if (!lobby.IsHost(req.PlayerId))
+    {
+        return Results.Json(new { error = "Only the host can start a new puzzle." }, statusCode: StatusCodes.Status403Forbidden);
+    }
+
     var choice = new PuzzleChoice(req.Source, req.PuzzleId, req.Rows, req.Cols);
     var (board, error) = await lobbies.BuildBoardAsync(choice);
     if (board is null)

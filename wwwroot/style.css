@@ -63,7 +63,8 @@ button.secondary { background: var(--surface); }
 
 input[type="text"], input[type="password"], input[type="number"] {
   font: inherit;
-  padding: 8px 10px;
+  line-height: 1.5;
+  padding: 9px 12px;
   border-radius: var(--radius);
   border: 2px solid var(--border);
   background: var(--surface);
@@ -99,7 +100,7 @@ input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 }
 .lobbyHeaderActions { display: flex; align-items: center; gap: 10px; }
 
-.lobbySearch { width: 100%; margin-bottom: 16px; }
+.lobbySearch { display: block; width: 100%; margin-bottom: 24px; }
 
 .lobbyList { display: flex; flex-direction: column; gap: 10px; }
 .lobbyCard {

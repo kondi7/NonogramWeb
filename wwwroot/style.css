@@ -99,6 +99,8 @@ input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 }
 .lobbyHeaderActions { display: flex; align-items: center; gap: 10px; }
 
+.lobbySearch { width: 100%; margin-bottom: 16px; }
+
 .lobbyList { display: flex; flex-direction: column; gap: 10px; }
 .lobbyCard {
   background: var(--surface);

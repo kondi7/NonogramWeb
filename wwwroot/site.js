@@ -31,6 +31,7 @@ const refreshLobbiesButton = document.getElementById("refreshLobbiesButton");
 const createLobbyButton = document.getElementById("createLobbyButton");
 const lobbyListEl = document.getElementById("lobbyList");
 const lobbyListEmpty = document.getElementById("lobbyListEmpty");
+const lobbySearchInput = document.getElementById("lobbySearchInput");
 const kickedNotice = document.getElementById("kickedNotice");
 
 const lobbyTitle = document.getElementById("lobbyTitle");
@@ -99,6 +100,8 @@ function stopLobbyAutoRefresh() {
   }
 }
 
+let allLobbies = [];
+
 async function loadLobbies() {
   let lobbies;
   try {
@@ -108,8 +111,23 @@ async function loadLobbies() {
     return;
   }
 
+  allLobbies = lobbies;
+  renderLobbyList();
+}
+
+lobbySearchInput.addEventListener("input", renderLobbyList);
+
+function renderLobbyList() {
+  const query = lobbySearchInput.value.trim().toLowerCase();
+  const lobbies = query
+    ? allLobbies.filter(lobby => lobby.name.toLowerCase().includes(query))
+    : allLobbies;
+
   lobbyListEl.innerHTML = "";
   lobbyListEmpty.classList.toggle("hidden", lobbies.length > 0);
+  lobbyListEmpty.textContent = allLobbies.length === 0
+    ? "No open lobbies yet — create one to get started."
+    : `No lobbies match "${lobbySearchInput.value.trim()}".`;
 
   lobbies.forEach(lobby => {
     const card = document.createElement("div");

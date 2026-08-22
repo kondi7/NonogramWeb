@@ -97,7 +97,7 @@ public class Lobby
                 cols = _board.Cols,
                 rowClues,
                 colClues,
-                cellStates = _board.CellStates,
+                cellStates = (int[])_board.CellStates.Clone(),
                 solved = _board.Solved
             };
         }
@@ -162,11 +162,23 @@ public class Lobby
         }
 
         var connection = new Connection(socket);
-        _sockets[playerId] = connection;
+
+        object initialState;
+        lock (_boardLock)
+        {
+            initialState = new
+            {
+                type = "state",
+                cellStates = (int[])_board.CellStates.Clone(),
+                solved = _board.Solved
+            };
+            _sockets[playerId] = connection;
+        }
+
         _connectedAt[playerId] = DateTime.UtcNow;
         lock (_presenceLock) { _emptySince = null; }
 
-        await SendOrRemoveAsync(playerId, connection, Encoding.UTF8.GetBytes(JsonSerializer.Serialize(BuildStatePayload())));
+        await SendOrRemoveAsync(playerId, connection, Encoding.UTF8.GetBytes(JsonSerializer.Serialize(initialState)));
 
         await BroadcastAsync(JsonSerializer.Serialize(BuildPlayersPayload()));
 
@@ -289,7 +301,7 @@ public class Lobby
             return new
             {
                 type = "state",
-                cellStates = _board.CellStates,
+                cellStates = (int[])_board.CellStates.Clone(),
                 solved = _board.Solved
             };
         }

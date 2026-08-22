@@ -608,7 +608,7 @@ async function renderPuzzlePicker(container) {
   const randomTabBtn = document.createElement("button");
   randomTabBtn.type = "button";
   randomTabBtn.className = "puzzleTab";
-  randomTabBtn.textContent = "Random size";
+  randomTabBtn.textContent = "Generate random puzzle";
   randomTabBtn.dataset.tab = "random";
 
   tabs.appendChild(poolTabBtn);

@@ -4,7 +4,7 @@ namespace NonogramWeb.Models;
 
 public static class PuzzleGenerator
 {
-    private static readonly Random Rng = new();
+    private static Random Rng => Random.Shared;
 
     public const int MinSize = 3;
     public const int MaxSize = 20;

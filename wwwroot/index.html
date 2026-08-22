@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nonogram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="usernameScreen" class="screen">
+  <div class="authCard">
+    <h1>Nonogram</h1>
+    <p class="subtitle">Solve picture puzzles together, in real time.</p>
+    <input id="usernameInput" type="text" placeholder="Enter a username" maxlength="24" />
+    <button id="continueButton" class="primary">Continue</button>
+    <div id="usernameError" class="error"></div>
+  </div>
+</div>
+
+<div id="lobbyScreen" class="screen hidden">
+  <div class="lobbyHeader">
+    <h1>Lobbies</h1>
+    <div class="lobbyHeaderActions">
+      <span id="welcomeAs" class="muted"></span>
+      <button id="refreshLobbiesButton" class="secondary">Refresh</button>
+      <button id="createLobbyButton" class="primary">Create Lobby</button>
+    </div>
+  </div>
+
+  <div id="kickedNotice" class="error hidden">You were removed from that lobby by the host.</div>
+
+  <div id="lobbyList" class="lobbyList"></div>
+  <div id="lobbyListEmpty" class="muted emptyState hidden">No open lobbies yet — create one to get started.</div>
+</div>
+
+<div id="gameScreen" class="screen hidden">
+  <div class="gameHeader">
+    <div>
+      <h2 id="lobbyTitle"></h2>
+      <span id="welcomeText" class="muted"></span>
+    </div>
+    <button id="leaveLobbyButton" class="secondary">Leave Lobby</button>
+  </div>
+
+  <div id="layout">
+    <div>
+      <div id="boardWrapper">
+        <div></div>
+        <div id="colClues"></div>
+        <div id="rowClues"></div>
+        <div id="grid"></div>
+      </div>
+
+      <div id="status"></div>
+
+      <div id="boardActions">
+        <button id="resetButton" class="secondary">Reset</button>
+        <button id="playAgainButton" class="primary hidden">Play Again</button>
+      </div>
+
+      <div id="playAgainPanel" class="puzzlePicker hidden" data-prefix="playAgain"></div>
+    </div>
+
+    <div id="brushPanel" class="sidePanel">
+      <h3>Brush</h3>
+      <div id="brushOptions">
+        <button class="brushOption" data-brush="paint1" title="Paint a cell black">
+          <span class="brushSwatch brushSwatchFilled"></span>
+          <span class="brushLabel">Fill</span>
+        </button>
+        <button class="brushOption" data-brush="paint2" title="Flag a cell as incorrect">
+          <span class="brushSwatch brushSwatchFlag"></span>
+          <span class="brushLabel">Flag</span>
+        </button>
+        <button class="brushOption" data-brush="paint3" title="Mark a cell as an assumption">
+          <span class="brushSwatch brushSwatchAssume"></span>
+          <span class="brushLabel">Assume</span>
+        </button>
+        <button class="brushOption" data-brush="paint4" title="Erase a cell back to blank">
+          <span class="brushSwatch brushSwatchErase"></span>
+          <span class="brushLabel">Erase</span>
+        </button>
+        <button class="brushOption active" data-brush="cycle" title="Click cycles fill -&gt; flag -&gt; assume -&gt; blank">
+          <span class="brushSwatch brushSwatchCycle"></span>
+          <span class="brushLabel">Cycle</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="playersPanel" class="sidePanel">
+      <h3>Players</h3>
+      <ul id="playersList"></ul>
+    </div>
+  </div>
+</div>
+
+<div id="createLobbyModal" class="modalOverlay hidden">
+  <div class="modal">
+    <h3>Create Lobby</h3>
+
+    <label class="field">
+      Lobby name
+      <input id="newLobbyName" type="text" maxlength="40" placeholder="e.g. Friday puzzle night" />
+    </label>
+    <label class="field">
+      Password <span class="muted">(optional)</span>
+      <input id="newLobbyPassword" type="password" placeholder="Leave blank for an open lobby" />
+    </label>
+
+    <div id="createPuzzlePicker" class="puzzlePicker" data-prefix="create"></div>
+
+    <div id="createLobbyError" class="error"></div>
+    <div class="modalActions">
+      <button id="cancelCreateLobby" class="secondary">Cancel</button>
+      <button id="confirmCreateLobby" class="primary">Create &amp; Join</button>
+    </div>
+  </div>
+</div>
+
+<div id="passwordModal" class="modalOverlay hidden">
+  <div class="modal modalSmall">
+    <h3>Password required</h3>
+    <p id="passwordModalLobbyName" class="muted"></p>
+    <input id="joinPasswordInput" type="password" placeholder="Password" />
+    <div id="joinPasswordError" class="error"></div>
+    <div class="modalActions">
+      <button id="cancelJoinPassword" class="secondary">Cancel</button>
+      <button id="confirmJoinPassword" class="primary">Join</button>
+    </div>
+  </div>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

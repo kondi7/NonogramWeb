@@ -76,6 +76,8 @@ input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .screen { max-width: 900px; margin: 0 auto; }
 
+#gameScreen { max-width: 1500px; }
+
 #usernameScreen { max-width: 440px; margin-top: 8vh; }
 .authCard {
   background: var(--surface);
@@ -133,7 +135,7 @@ input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   margin-bottom: 12px;
 }
 
-#layout { display: flex; justify-content: center; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
+#layout { display: flex; justify-content: center; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
 
 .sidePanel {
   text-align: left;

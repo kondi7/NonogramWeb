@@ -25,6 +25,8 @@ public class Lobby
     private readonly ConcurrentDictionary<string, Connection> _sockets = new();
     private readonly ConcurrentDictionary<string, int> _clickCounts = new();
 
+    private readonly HashSet<string> _kickedUsernames = new(StringComparer.OrdinalIgnoreCase);
+
     private readonly ConcurrentDictionary<string, DateTime> _connectedAt = new();
 
     private readonly object _presenceLock = new();
@@ -107,6 +109,13 @@ public class Lobby
     {
         lock (_playersLock)
         {
+            if (_kickedUsernames.Contains(username))
+            {
+                playerId = "";
+                error = "You were removed from this lobby by the host and can't rejoin.";
+                return false;
+            }
+
             bool taken = _players.Values.Any(existing => string.Equals(existing, username, StringComparison.OrdinalIgnoreCase));
             if (taken)
             {
@@ -316,7 +325,13 @@ public class Lobby
 
         if (!_sockets.TryRemove(targetPlayerId, out var connection)) return;
 
-        _players.TryRemove(targetPlayerId, out _);
+        if (_players.TryRemove(targetPlayerId, out var kickedUsername))
+        {
+            lock (_playersLock)
+            {
+                _kickedUsernames.Add(kickedUsername);
+            }
+        }
         _connectedAt.TryRemove(targetPlayerId, out _);
         _clickCounts.TryRemove(targetPlayerId, out _);
 

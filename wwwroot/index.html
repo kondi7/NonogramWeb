@@ -49,22 +49,11 @@
   </div>
 
   <div id="layout">
-    <div>
-      <div id="boardWrapper">
-        <div></div>
-        <div id="colClues"></div>
-        <div id="rowClues"></div>
-        <div id="grid"></div>
-      </div>
-
-      <div id="status"></div>
-
-      <div id="boardActions">
-        <button id="resetButton" class="secondary">Reset</button>
-        <button id="newNonogramButton" class="primary" disabled title="Only the host can start a new puzzle">New Nonogram</button>
-      </div>
-
-      <div id="newNonogramPanel" class="puzzlePicker hidden" data-prefix="newNonogram"></div>
+    <div id="boardWrapper">
+      <div></div>
+      <div id="colClues"></div>
+      <div id="rowClues"></div>
+      <div id="grid"></div>
     </div>
 
     <div id="brushPanel" class="sidePanel">
@@ -91,6 +80,17 @@
           <span class="brushLabel">Cycle</span>
         </button>
       </div>
+    </div>
+
+    <div id="belowBoard">
+      <div id="status"></div>
+
+      <div id="boardActions">
+        <button id="resetButton" class="secondary">Reset</button>
+        <button id="newNonogramButton" class="primary" disabled title="Only the host can start a new puzzle">New Nonogram</button>
+      </div>
+
+      <div id="newNonogramPanel" class="puzzlePicker hidden" data-prefix="newNonogram"></div>
     </div>
   </div>
 

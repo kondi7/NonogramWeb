@@ -38,6 +38,7 @@ const kickedNotice = document.getElementById("kickedNotice");
 const lobbyTitle = document.getElementById("lobbyTitle");
 const welcomeText = document.getElementById("welcomeText");
 const leaveLobbyButton = document.getElementById("leaveLobbyButton");
+const layoutEl = document.getElementById("layout");
 const gridEl = document.getElementById("grid");
 const rowCluesEl = document.getElementById("rowClues");
 const colCluesEl = document.getElementById("colClues");
@@ -316,6 +317,8 @@ function leaveLobby() {
 }
 
 function buildBoard(rowClues, colClues) {
+  layoutEl.classList.toggle("tallBoard", rows > 9);
+
   gridEl.style.gridTemplateColumns = `repeat(${cols}, 30px)`;
   gridEl.innerHTML = "";
 

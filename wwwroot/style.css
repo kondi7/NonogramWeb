@@ -135,7 +135,39 @@ input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   margin-bottom: 12px;
 }
 
-#layout { display: flex; justify-content: center; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+#layout {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 28px;
+  justify-content: center;
+}
+
+#brushPanel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+
+#layout.tallBoard #brushPanel {
+  grid-row: 1;
+}
+
+#belowBoard { grid-column: 1; }
+
+@media (max-width: 760px) {
+  #layout { grid-template-columns: 1fr; justify-items: center; }
+  #boardWrapper, #layout.tallBoard #boardWrapper { grid-column: 1; grid-row: auto; order: 1; }
+  #belowBoard, #layout.tallBoard #belowBoard { grid-column: 1; grid-row: auto; order: 2; }
+  #brushPanel, #layout.tallBoard #brushPanel {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: auto;
+    order: 3;
+    width: 100%;
+    max-width: 380px;
+    margin-top: 16px;
+  }
+}
 
 .sidePanel {
   text-align: left;

@@ -9,3 +9,8 @@ obj/
 ## OS noise
 .DS_Store
 Thumbs.db
+
+## Unnecessary artifacts
+/Claude outputs/nonogram-internals.html
+
+## Other
